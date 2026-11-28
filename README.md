@@ -31,6 +31,7 @@
 | NeetCode | Linked List | [Reverse Linked List]() | $O(N)$ | $O(1)$ | Iterative three-pointer (`prev`, `curr`, `nextTemp`) in-place link reversal; avoids $O(N)$ recursive call-stack overhead. |
 | NeetCode | Linked List | [Merge Two Sorted Linked Lists]() | $O(N + M)$ | $O(1)$ | Stack-allocated sentinel node with in-place pointer splicing and $O(1)$ remaining suffix attachment; zero heap allocations. |
 | NeetCode | Linked List | [Linked List Cycle Detection]() | $O(N)$ | $O(1)$ | Floyd's tortoise-and-hare fast/slow pointer traversal comparing node memory addresses (`slow == fast`) with `fast && fast->next` null guards. |
+| NeetCode | Linked List | [Reorder Linked List]() | $O(N)$ | $O(1)$ | Three-phase in-place pointer pipeline: fast/slow midpoint split, three-pointer suffix reversal, and alternating zipper merge. |
 | NeetCode | Sliding Window | [Best Time to Buy & Sell Stock]() | $O(N)$ | $O(1)$ | Single-pass dynamic sliding window snapping `left` purchase anchor to new minimums (or scalar `minBuy` tracking); zero heap allocations. |
 | NeetCode | Sliding Window | [Longest Substring W/out Repeating Characters]() | $O(N)$ | $O(1)$ | Single-pass dynamic sliding window with stack-allocated 256-entry `lastSeen` direct-address table; jumps `left` directly past duplicates in $O(1)$. |
 | NeetCode | Binary Search | [Binary Search]() | $O(\log N)$ | $O(1)$ | Iterative closed-interval `[left, right]` search using overflow-safe midpoint `left + ((right - left) / 2)` and direct early return. |
