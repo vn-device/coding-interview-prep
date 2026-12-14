@@ -2,6 +2,39 @@
 #include <unordered_set>
 #include <utility>
 
+/*
+ * Architectural & Performance Comparison: Initial vs. Optimized Implementation
+ *
+ * 1. Zero-Copy Buffer Transfer (std::move):
+ *    - Initial: `answer.push_back(distinct1)` invokes the std::vector copy constructor,
+ *      allocating new heap buffers and copying every integer element into `answer`.
+ *    - Optimized: `answer.push_back(std::move(distinct1))` transfers internal heap pointers
+ *      in O(1) time without extra allocations or element copies.
+ *
+ * 2. Range Construction & Bucket Pre-Sizing:
+ *    - Initial: Manual element-by-element `insert()` loops can trigger incremental bucket
+ *      rehashes as load factors exceed container thresholds.
+ *    - Optimized: Range construction `std::unordered_set<int> seen(v.begin(), v.end())`
+ *      allows the standard library to estimate element counts up front and minimize rehashes.
+ *
+ * 3. Output Vector Capacity Reservation:
+ *    - Initial: `distinct1` and `distinct2` grow dynamically via geometric reallocations
+ *      when arrays have low overlap.
+ *    - Optimized: Pre-allocating upper-bound capacity via `distinct1.reserve(seen1.size())`
+ *      eliminates intermediate heap reallocations during filtering.
+ *
+ * 4. Const-Correct Interface Semantics:
+ *    - Initial: Non-const lvalue references (`std::vector<int>&`) prevent passing read-only
+ *      buffers or temporary rvalue vectors directly.
+ *    - Optimized: `const std::vector<int>&` enforces immutability at compile time and binds
+ *      to both const lvalues and temporary rvalues.
+ *
+ * 5. Alternative Stack Bitset Optimization (LC 2215 Bounded Domain):
+ *    - Given constraints `1 <= nums.length <= 1000` and `-1000 <= nums[i] <= 1000`,
+ *      std::unordered_set nodes can be replaced entirely with two stack-allocated
+ *      `std::bitset<2001>` instances (offset by +1000), eliminating all dynamic heap
+ *      allocations for set membership lookups while keeping O(N + M) complexity.
+ */
 std::vector<std::vector<int>> findDifference(const std::vector<int>& nums1, const std::vector<int>& nums2)
 {
     std::vector<std::vector<int>> answer;
